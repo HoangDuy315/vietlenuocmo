@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-float-slow: float 7s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+  --animate-shake: shake 0.45s ease-in-out;
+  --animate-wiggle: wiggle 2.5s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pop-in {
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fade-up {
+    0% { opacity: 0; transform: translateY(18px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: #3b3355;
+  background: linear-gradient(160deg, #fff1f7 0%, #f3edff 40%, #e8f6ff 75%, #effff6 100%);
+  min-height: 100vh;
+}
+
+/* Nút chính dạng "kẹo" */
+.btn-candy {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-lg font-bold text-white shadow-[0_6px_0_rgba(0,0,0,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_0_rgba(0,0,0,0.12)] active:translate-y-1 active:shadow-[0_2px_0_rgba(0,0,0,0.12)] focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+}
+.btn-soft {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-violet-200 bg-white/80 px-5 py-2.5 font-display font-bold text-violet-600 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0;
+}
+.card-glass {
+  @apply rounded-[2rem] border-2 border-white bg-white/75 shadow-[0_10px_40px_-10px_rgba(124,92,255,0.25)] backdrop-blur;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
